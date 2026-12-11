@@ -6,19 +6,28 @@ config:
         enabled: true
       launchOptions:
         headless: false   # opcional: abre o navegador para você ver o fluxo
+        slowMo: 500
   processor: ./flows/main_flow.js
   payload:
     path: ./data/load_test_data.csv
-    fields: [
-      nome_aluno,
-      data_nascimento,
-      nome_reponsavel,
-      data_nascimento_responsavel,
-      cpf_responsavel,
-      telefone_responsavel,
-      cep,
-      numero
-    ]
+    fields:
+      - nome_aluno
+      - data_nascimento
+      - nome_responsavel
+      - data_nascimento_responsavel
+      - relation_type
+      - cpf_responsavel
+      - email_responsavel
+      - telefone_responsavel
+      - cep
+      - logradouro
+      - numero
+      - bairro
+      - lat
+      - lng
+      - escola_id
+      - serie_id
+      - period_id
   phases:
     - name: Single Execution
       duration: 1

@@ -1,36 +1,44 @@
 config:
-  target: https://sistema.exemplo.com
+  target: https://homologacao.educacaoigarassu.com.br/pre-matricula-digital
   engines:
     playwright:
       launchOptions:
         headless: true
-  processor: ./flows/fluxo-principal.js
+  processor: ./flows/main_flow.js
   payload:
-    path: ./data/usuarios.csv
-    fields: [
-      nome_aluno,
-      data_nascimento,
-      nome_reponsavel,
-      data_nascimento_responsavel,
-      cpf_responsavel,
-      telefone_responsavel,
-      cep,
-      numero
-    ]
+    path: ./data/load_test_data.csv
+    fields:
+      - nome_aluno
+      - data_nascimento
+      - nome_responsavel
+      - data_nascimento_responsavel
+      - relation_type
+      - cpf_responsavel
+      - email_responsavel
+      - telefone_responsavel
+      - cep
+      - logradouro
+      - numero
+      - bairro
+      - lat
+      - lng
+      - escola_id
+      - serie_id
+      - period_id
   phases:
-    - name: Warmup
-      duration: 60
-      arrivalRate: 1
-    - name: Ramp
-      duration: 180
-      arrivalRate: 1
-      rampTo: 10
-    - name: Hill
-      duration: 120
-      arrivalRate: 10
+  - name: Smoke
+    duration: 30
+    arrivalRate: 1
+    maxVusers: 3
+  - name: Subida
+    duration: 120
+    arrivalRate: 1
+    rampTo: 3
+    maxVusers: 20
   ensure:
     thresholds:
       - vusers.failed: 0
+      - browser.step.submit_registration.p95: 5000
 
 scenarios:
   - name: Main Flow

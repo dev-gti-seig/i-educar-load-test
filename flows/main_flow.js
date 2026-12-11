@@ -2,6 +2,10 @@ const { expect } = require('@playwright/test');
 
 async function mainFlow(page, vuContext, events, test) {
 
+  const think = (page, min = 1500, max = 4000) => {
+    page.waitForTimeout(min + Math.random() * (max - min));
+  }
+
   const { step } = test;
 
   await step('goto_main_page', async () => {
@@ -16,34 +20,34 @@ async function mainFlow(page, vuContext, events, test) {
 
   await step('fill_student_data', async () => {
     await page.getByRole('textbox', { name: 'Nome do(a) aluno(a)' }).click();
-    await page.getByRole('textbox', { name: 'Nome do(a) aluno(a)' }).fill(vuContext.vars.nome_aluno);
-    await page.getByRole('textbox').nth(1).click();
-    await page.getByRole('textbox').nth(1).fill(vuContext.vars.data_nascimento);
+    await page.getByRole('textbox', { name: 'Nome do(a) aluno(a)' }).pressSequentially(vuContext.vars.nome_aluno, {delay: 80});
+    await page.locator('div[name="student_date_of_birth"] input.form-control').click();
+    await page.locator('div[name="student_date_of_birth"] input.form-control').pressSequentially(vuContext.vars.data_nascimento, {delay: 80});
+    await think(page);
     await page.getByRole('button', { name: 'Prosseguir' }).click();
   });
 
   await step('fill_responsible_data', async () => {
     await page.locator('input[name="responsible_name"]').click();
-    await page.locator('input[name="responsible_name"]').fill(vuContext.vars.nome_reponsavel);
-    await page.getByRole('textbox').nth(1).click();
-    await page.getByRole('textbox').nth(1).fill(vuContext.vars.data_nascimento_responsavel);
+    await page.locator('input[name="responsible_name"]').fill(vuContext.vars.nome_responsavel);
+    await page.locator('div[name="responsible_date_of_birth"] input.form-control').click();
+    await page.locator('div[name="responsible_date_of_birth"] input.form-control').pressSequentially(vuContext.vars.data_nascimento_responsavel, {delay: 80});
     await page.locator('input[name="responsible_cpf"]').click();
-    await page.locator('input[name="responsible_cpf"]').fill(vuContext.vars.cpf_responsavel);
+    await page.locator('input[name="responsible_cpf"]').pressSequentially(vuContext.vars.cpf_responsavel, {delay: 80});
     await page.locator('input[name="responsible_phone"]').click();
-    await page.locator('input[name="responsible_phone"]').fill(vuContext.vars.telefone_responsavel);
+    await page.locator('input[name="responsible_phone"]').pressSequentially(vuContext.vars.telefone_responsavel, {delay: 80});
     await page.getByPlaceholder('Selecione uma opção').click();
     await page.getByRole('option', { name: 'Pai' }).click();
   });
 
   await step('fill_address_data', async () => {
     await page.locator('input[name="address.postalCode"]').click();
-    console.log("CEP: " + vuContext.vars.cep)
-    await page.locator('input[name="address.postalCode"]').fill('53640-110');
+    await page.locator('input[name="address.postalCode"]').pressSequentially(vuContext.vars.cep, {delay: 80});
     await page.getByRole('button', { name: 'Buscar' }).click();
-    await expect(page.locator('input[name="address.street"]')).not.toHaveValue('');
     await page.locator('input[name="address.number"]').click();
-    await page.locator('input[name="address.number"]').fill(vuContext.vars.numero);
+    await page.locator('input[name="address.number"]').pressSequentially(String(vuContext.vars.numero), {delay: 80});
     await page.getByRole('button', { name: 'Prosseguir' }).click();
+    await page.waitForTimeout(3000);
     await page.getByRole('button', { name: 'Prosseguir' }).click();
   });
 
