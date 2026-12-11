@@ -1,0 +1,30 @@
+config:
+  target: https://homologacao.educacaoigarassu.com.br/pre-matricula-digital/
+  engines:
+    playwright:
+      trace: 
+        enabled: true
+      launchOptions:
+        headless: false   # opcional: abre o navegador para você ver o fluxo
+  processor: ./flows/main_flow.js
+  payload:
+    path: ./data/load_test_data.csv
+    fields: [
+      nome_aluno,
+      data_nascimento,
+      nome_reponsavel,
+      data_nascimento_responsavel,
+      cpf_responsavel,
+      telefone_responsavel,
+      cep,
+      numero
+    ]
+  phases:
+    - name: Single Execution
+      duration: 1
+      arrivalCount: 1     # cria exatamente 1 usuário virtual
+
+scenarios:
+  - name: Main Flow
+    engine: playwright
+    testFunction: mainFlow

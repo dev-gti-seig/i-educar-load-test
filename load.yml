@@ -1,0 +1,38 @@
+config:
+  target: https://sistema.exemplo.com
+  engines:
+    playwright:
+      launchOptions:
+        headless: true
+  processor: ./flows/fluxo-principal.js
+  payload:
+    path: ./data/usuarios.csv
+    fields: [
+      nome_aluno,
+      data_nascimento,
+      nome_reponsavel,
+      data_nascimento_responsavel,
+      cpf_responsavel,
+      telefone_responsavel,
+      cep,
+      numero
+    ]
+  phases:
+    - name: Warmup
+      duration: 60
+      arrivalRate: 1
+    - name: Ramp
+      duration: 180
+      arrivalRate: 1
+      rampTo: 10
+    - name: Hill
+      duration: 120
+      arrivalRate: 10
+  ensure:
+    thresholds:
+      - vusers.failed: 0
+
+scenarios:
+  - name: Main Flow
+    engine: playwright
+    testFunction: mainFlow
